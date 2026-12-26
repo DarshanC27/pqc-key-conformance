@@ -6,7 +6,7 @@ RFC 9881 and RFC 9935 say how ML-DSA and ML-KEM keys are stored in files and cer
 
 ## The short answer
 
-They disagree often, and almost never because one of them breaks a rule. On 393 of 840 files with one named change the readers gave different verdicts. These come down to 24 findings:
+They disagree often, and almost never because one of them breaks a rule. On 393 of 840 files the readers gave different verdicts. 36 of the files are valid and unchanged, and all others carry one named change. The disagreements come down to 24 findings:
 
 | Label | Findings | What it means |
 |---|---|---|
@@ -24,7 +24,7 @@ Most of the unclear cases have one reason. The RFCs say what a file MUST look li
 4. **Load, then use.** A reader loads the file and uses the key once. A private key signs and verifies, or encrypts and decrypts. It returns its verdict, the step it reached, and the SHA-256 of the public key bytes.
 5. **Compare.** Different verdicts are flagged. Equal verdicts with different fingerprints are flagged separately.
 6. **Cut down.** For each disagreement the minimiser tries smaller sets of changes, and keeps the smallest one that gives the same answers.
-7. **Read the rule.** Each finding was compared by hand with the text of the standards. The quotes are in [rules/rules.yaml](rules/rules.yaml). `python run.py quotes` compares them with the published RFCs word for word. The quotes from FIPS 203 and 204 were checked in the same way against the text of the PDF files.
+7. **Read the rule.** Each finding was compared with the text of the standards. The label is a judgement that rests on the quoted sentences. The program doesn't work it out. The quotes are in [rules/rules.yaml](rules/rules.yaml). `python run.py quotes` compares them with the published RFCs word for word. The quotes from FIPS 203 and 204 were checked in the same way against the text of the PDF files.
 
 Two states are kept apart from a refusal. "No answer" means that a reader said nothing in time. "Not supported" means that the library also refuses the unchanged file of the same kind, size and form, so it has no opinion about the change.
 

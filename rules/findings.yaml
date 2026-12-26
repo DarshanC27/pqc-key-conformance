@@ -1,4 +1,4 @@
-# Every disagreement found, sorted by hand. The tests fail if a disagreement in the saved run is missing here.
+# Every disagreement found, with a label that is a judgement and rests on the quoted rules. The tests fail if a disagreement in the saved run is missing here.
 #
 # bug             The library breaks a sentence that tells the reader what to do, or it returns a key that isn't in the file.
 # allowed choice  A sentence with SHOULD, should or MAY, or one that describes both behaviours, leaves it to the library.

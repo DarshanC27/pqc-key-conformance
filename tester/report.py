@@ -114,7 +114,7 @@ def project(found, mixes, held, tests):
     date = json.loads(Path("results/versions.json").read_text(encoding="utf-8"))["date"]
     return {"id": "P02", "slug": SLUG, "title": TITLE, "tagline": "Identical post-quantum key files, five crypto libraries, one strict reader, and where they disagree",
             "question": "Where do crypto libraries disagree about the same key file, and is each disagreement a bug, an allowed choice, or an unclear rule in the standard?",
-            "answer": f"On {found['disagreeing']} of {found['singles']} slightly changed files the readers disagree. Of the {total} causes, {labels['bug']} is a bug, {labels['allowed choice']} are choices that the standards allow, "
+            "answer": f"On {found['disagreeing']} of {found['singles']} files, most of them slightly changed, the readers disagree. Of the {total} causes, {labels['bug']} is a bug, {labels['allowed choice']} are choices that the standards allow, "
                       f"and in {labels['unclear rule']} the standard says how a file must look but not what a reader must do. A new private key from OpenSSL or Bouncy Castle can't be opened by Go, RustCrypto or Python cryptography.",
             "headline": [{"value": f"{found['disagreeing']} of {found['singles']}", "label": "files on which the readers disagree"},
                          {"value": f"{labels['bug']} / {labels['allowed choice']} / {labels['unclear rule']}", "label": "bug / allowed choice / unclear rule"},
@@ -193,7 +193,7 @@ def build(folder):
     lead = (f"We made {found['singles']} files, most of them slightly wrong, and gave the same bytes to five libraries and one strict reader. On {found['disagreeing']} files they disagree. "
             f"Of the {len(found['findings'])} causes, {bugs} breaks a rule, {choices} are choices that the standards allow, and in {unclear} the standards don't say what a reader must do.")
     html = k.page("Where crypto libraries disagree about the same key file", lead,
-        k.tiles([(found["singles"], "files with one named change", f"On {found['disagreeing']} of them the readers disagree"),
+        k.tiles([(found["singles"], "files sent to every reader", f"On {found['disagreeing']} of them the readers disagree"),
                  (f"{bugs} / {choices} / {unclear}", "bug / allowed choice / unclear rule", f"The {len(found['findings'])} findings, sorted by the sentence that decides them"),
                  (mixes["applicable"], "random mixes of two to four changes", f"In {mixes['minutes']} minutes, without a crash"),
                  (f"{same} of {len(rows)}", "answers confirmed with the libraries' own tools", "The rest is explained below")]),
@@ -216,7 +216,7 @@ def build(folder):
             k.raw("<ol><li>Valid keys and certificates come from the example seed in the RFCs. The 24 key files equal the ones printed there, byte for byte.</li>"
                   "<li>An editor makes one named change and repairs the lengths around it.</li><li>A dispatcher sends the same bytes to every reader, with a limit of 5 seconds.</li>"
                   "<li>Each reader loads the file, uses the key once, and returns its verdict and a fingerprint of the public key.</li><li>A comparator looks for different verdicts, and separately for different fingerprints.</li>"
-                  "<li>A minimiser cuts each case to the smallest set of changes.</li><li>We compared each finding with the text of the standards and sorted it by hand.</li></ol>"),
+                  "<li>A minimiser cuts each case to the smallest set of changes.</li><li>Each finding was compared with the text of the standards. Its label is a judgement that rests on the quoted sentences.</li></ol>"),
             k.table(["Reader", "Version"], [(dispatch.READERS[r][3], v["version"]) for r, v in versions["readers"].items() if r not in ("openssl-prefer", "openssl-retain")]),
             f"Then each library's own command, or a program of a few lines, read the {len(chosen)} smallest files again. {same} of {len(rows)} answers were the same. {len(rows) - same} differ because openssl verify also looks at the key usage, and our reader only loads the certificate and checks its signature."),
         k.section("Limits",

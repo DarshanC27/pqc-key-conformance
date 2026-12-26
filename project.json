@@ -4,7 +4,7 @@
   "title": "Conformance tester for post-quantum keys and certificates",
   "tagline": "Identical post-quantum key files, five crypto libraries, one strict reader, and where they disagree",
   "question": "Where do crypto libraries disagree about the same key file, and is each disagreement a bug, an allowed choice, or an unclear rule in the standard?",
-  "answer": "On 393 of 840 slightly changed files the readers disagree. Of the 24 causes, 1 is a bug, 7 are choices that the standards allow, and in 16 the standard says how a file must look but not what a reader must do. A new private key from OpenSSL or Bouncy Castle can't be opened by Go, RustCrypto or Python cryptography.",
+  "answer": "On 393 of 840 files, most of them slightly changed, the readers disagree. Of the 24 causes, 1 is a bug, 7 are choices that the standards allow, and in 16 the standard says how a file must look but not what a reader must do. A new private key from OpenSSL or Bouncy Castle can't be opened by Go, RustCrypto or Python cryptography.",
   "headline": [
     {
       "value": "393 of 840",
