@@ -1,5 +1,5 @@
 """Put every disagreement under its finding, keep the smallest file for each, and write scripts that try them without the tester."""
-import collections, gzip, itertools, json
+import collections, functools, gzip, itertools, json
 from pathlib import Path
 import yaml
 from . import compare, dispatch, edits, files
@@ -86,17 +86,18 @@ def reproduced(folder, chosen):
     return out
 
 
+@functools.lru_cache(maxsize=4000)
+def made(base, names):
+    try:
+        return edits.make(base, list(names) or ["nothing"])
+    except edits.NotApplicable:
+        return None
+
+
 def replaced(base, names):
     """True if the file is byte for byte the one that a part of the changes makes: one change undid or overwrote another."""
     whole = edits.make(base, names)
-    for size in range(len(names)):
-        for part in itertools.combinations(names, size):
-            try:
-                if edits.make(base, list(part) or ["nothing"]) == whole:
-                    return True
-            except edits.NotApplicable:
-                pass
-    return False
+    return any(made(base, part) == whole for size in range(len(names)) for part in itertools.combinations(names, size))
 
 
 def mixes(rows, where):
@@ -146,8 +147,9 @@ def build(folder):
         out.append({**{k: f[k] for k in ("id", "title", "label", "rules", "why", "means")}, "first": ".".join(first), "cases": [
             {"name": f"{e}.{k}", "edit": e, "kind": k, "base": chosen[e, k]["base"], "bytes": chosen[e, k]["bytes"], "pattern": chosen[e, k]["pattern"],
              "files": len(groups[e, k]), "patterns": dict(collections.Counter(r["pattern"] for r in groups[e, k]))} for e, k in mine]})
-    if any(folder.glob("random.jsonl*")):
-        (folder / "random.json").write_text(json.dumps(mixes(lines(folder / "random.jsonl"), where), indent=1) + "\n", encoding="utf-8", newline="\n")
+    source, target = max(folder.glob("random.jsonl*"), default=None, key=lambda p: p.stat().st_mtime), folder / "random.json"
+    if source and not (target.exists() and target.stat().st_mtime > source.stat().st_mtime):      # this part takes minutes, so do it once for each run
+        target.write_text(json.dumps(mixes(lines(folder / "random.jsonl"), where), indent=1) + "\n", encoding="utf-8", newline="\n")
     held = sorted(Path("private-reports").glob("P*.md"))
     if held or not (folder / "held_back.json").exists():
         (folder / "held_back.json").write_text(json.dumps({"count": len(held)}) + "\n", encoding="utf-8", newline="\n")

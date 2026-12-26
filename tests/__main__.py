@@ -131,6 +131,14 @@ def same_change_gives_the_same_bytes_as_in_the_saved_run():
         assert hashlib.sha256(edits.make(r["base"], [r["edit"]])).hexdigest() == r["sha256"], (r["base"], r["edit"])
 
 
+@test()
+def three_bad_files_equal_the_bad_examples_in_the_rfcs():
+    """RFC 9881 C.4 and RFC 9935 C.4 print private keys that are wrong on purpose. Three of our changes make the same files."""
+    for base, name, start in (("private/ML-DSA-44/expanded", "public-key-hash-differs", "9f258d3fed62e43a"), ("private/ML-KEM-512/expanded", "secret-differs", "0a37bb485c9cd028"),
+                              ("private/ML-KEM-512/expanded", "public-key-hash-differs", "d46441fb4354c3e4")):
+        assert hashlib.sha256(edits.make(base, [name])).hexdigest().startswith(start), (base, name)
+
+
 # ---- Step 3: the dispatcher
 
 @test()

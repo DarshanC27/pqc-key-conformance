@@ -73,10 +73,10 @@
    "label": "allowed choice",
    "rules": [
     "seed-check-kem",
-    "derived-from-seed"
+    "derived-from-seed-kem"
    ],
    "why": "An ML-KEM seed has two halves, d and z. With ml-kem.prefer_seed=no OpenSSL refuses a file whose z differs from the expanded key, and accepts one where only d differs. Its manual says that the seed is ignored with this setting. RFC 9935 says SHOULD for the whole check, so both are allowed.",
-   "means": "The two algorithms behave differently under the same setting, and the manual describes only one of them.",
+   "means": "The two algorithms behave differently under the same setting, and the manual describes only one of them. RFC 9935 prints a file of this kind as its first example of a bad private key.",
    "first": "only-d-differs.private",
    "cases": [
     {
@@ -568,8 +568,7 @@
    "title": "Public keys with BER lengths",
    "label": "unclear rule",
    "rules": [
-    "text-public",
-    "parameters-dsa"
+    "text-public"
    ],
    "why": "RFC 7468 allows BER for a public key in text form. Nothing we read settles it for a binary file. Only Bouncy Castle and the strict reader accept it. OpenSSL refuses it here, although it accepts the same thing for private keys and certificates.",
    "means": "One library gives two answers to the same question, depending on the kind of file.",

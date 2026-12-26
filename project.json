@@ -1,0 +1,70 @@
+{
+  "id": "P02",
+  "slug": "pqc-key-conformance",
+  "title": "Conformance tester for post-quantum keys and certificates",
+  "tagline": "Identical post-quantum key files, five crypto libraries, one strict reader, and where they disagree",
+  "question": "Where do crypto libraries disagree about the same key file, and is each disagreement a bug, an allowed choice, or an unclear rule in the standard?",
+  "answer": "On 393 of 840 slightly changed files the readers disagree. Of the 24 causes, 1 is a bug, 7 are choices that the standards allow, and in 16 the standard says how a file must look but not what a reader must do. A new private key from OpenSSL or Bouncy Castle can't be opened by Go, RustCrypto or Python cryptography.",
+  "headline": [
+    {
+      "value": "393 of 840",
+      "label": "files on which the readers disagree"
+    },
+    {
+      "value": "1 / 7 / 16",
+      "label": "bug / allowed choice / unclear rule"
+    },
+    {
+      "value": "104,693",
+      "label": "random mixes in 11 minutes, without a crash"
+    }
+  ],
+  "steps": [
+    "Valid keys and certificates are the starting files",
+    "The DER editor makes one named change",
+    "The dispatcher sends the same bytes to six readers",
+    "Each reader returns a verdict and a fingerprint",
+    "The comparator flags answers that differ",
+    "The minimiser finds the smallest cause",
+    "Each finding is compared with the text of the standard"
+  ],
+  "stack": [
+    "Python",
+    "Docker",
+    "C with OpenSSL",
+    "Java with Bouncy Castle",
+    "Go",
+    "Rust with RustCrypto",
+    "Python cryptography"
+  ],
+  "algorithms": [
+    "ML-DSA-44",
+    "ML-DSA-65",
+    "ML-DSA-87",
+    "ML-KEM-512",
+    "ML-KEM-768",
+    "ML-KEM-1024"
+  ],
+  "standards": [
+    "RFC 9881",
+    "RFC 9935",
+    "RFC 5958",
+    "RFC 5280",
+    "RFC 7468",
+    "FIPS 203",
+    "FIPS 204"
+  ],
+  "limits": [
+    "One version of each library was tested, mostly with default settings",
+    "The labels are our reading of the standards, with the deciding sentences quoted",
+    "The random run took 11 minutes instead of one hour",
+    "2 findings are held back until the maintainers have been told"
+  ],
+  "tests": {
+    "passed": 28,
+    "failed": 0,
+    "skipped": 0,
+    "command": "python run.py tests",
+    "date": "2026-12-26"
+  }
+}

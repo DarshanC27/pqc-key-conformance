@@ -1,108 +1,241 @@
 {
- "mixes": 1166,
- "applicable": 1097,
- "minutes": 0,
+ "mixes": 110772,
+ "applicable": 104693,
+ "minutes": 11,
  "silent": 0,
  "different_keys": 0,
- "disagreements": 187,
- "one": 141,
- "several": 46,
- "as_predicted": 1080,
- "undone": 7,
- "interplay": 10,
+ "disagreements": 18272,
+ "one": 14114,
+ "several": 4158,
+ "as_predicted": 101972,
+ "undone": 1338,
+ "interplay": 1383,
  "explained": {
-  "F09": 24,
-  "F15": 17,
-  "F05": 14,
-  "F10": 13,
-  "F14": 10,
-  "F07": 9,
-  "F06": 8,
-  "F12": 8,
-  "F16": 6,
-  "F21": 6,
-  "F23": 6,
-  "F08": 6,
-  "F13": 5,
-  "F11": 3,
-  "F24": 2,
-  "F04": 1,
-  "F01": 1,
-  "F20": 1,
-  "F03": 1
+  "F09": 2879,
+  "F10": 1417,
+  "F15": 1306,
+  "F14": 961,
+  "F12": 923,
+  "F05": 804,
+  "F07": 738,
+  "F06": 603,
+  "F11": 602,
+  "F16": 587,
+  "F08": 557,
+  "F23": 508,
+  "F21": 473,
+  "F13": 281,
+  "F20": 256,
+  "F24": 236,
+  "F02": 198,
+  "F04": 189,
+  "F17": 173,
+  "F18": 126,
+  "F19": 124,
+  "F03": 82,
+  "F22": 49,
+  "F01": 42
  },
  "together": [
   {
    "kind": "private",
-   "changes": "parameters-null + parameters-string + private-key-in-pieces",
-   "times": 2,
-   "base": "private/ML-KEM-1024/both",
-   "pattern": "RRRRuuuR",
-   "predicted": "RRRAuuuR"
-  },
-  {
-   "kind": "cert",
-   "changes": "false-written-out + key-usage-missing",
-   "times": 1,
-   "base": "cert/ML-DSA-44",
-   "pattern": "RRRRRRRA",
-   "predicted": "AAAAARRR"
-  },
-  {
-   "kind": "private",
-   "changes": "bare-expanded + parameters-null + parameters-string + t0-differs",
-   "times": 1,
-   "base": "private/ML-DSA-44/expanded",
-   "pattern": "RRRRuuuR",
-   "predicted": "RRRAuuuR"
+   "changes": "parameters-null + parameters-string",
+   "times": 132,
+   "base": "private/ML-KEM-1024/seed+public",
+   "pattern": "RRRRuRRR",
+   "predicted": "RRRAuARR"
   },
   {
    "kind": "public",
    "changes": "parameters-null + parameters-string",
-   "times": 1,
+   "times": 76,
    "base": "public/ML-DSA-65",
    "pattern": "RRRRRRRR",
    "predicted": "RRRARRRR"
   },
   {
-   "kind": "public",
-   "changes": "endless-outside + parameters-null + parameters-string",
-   "times": 1,
-   "base": "public/ML-DSA-44",
-   "pattern": "RRRRRRRR",
-   "predicted": "RRRARRRR"
-  },
-  {
    "kind": "private",
-   "changes": "endless-outside + expanded-one-long + expanded-one-short",
-   "times": 1,
-   "base": "private/ML-KEM-1024/expanded",
-   "pattern": "AAAAuuuA",
-   "predicted": "RRRRuuuR"
+   "changes": "private-key-in-pieces",
+   "times": 54,
+   "base": "private/ML-DSA-44/seed+public",
+   "pattern": "AAAARRRA",
+   "predicted": "RRRARRRR"
   },
   {
    "kind": "public",
    "changes": "public-key-wrapped",
-   "times": 1,
+   "times": 45,
    "base": "public/ML-DSA-65",
    "pattern": "RRRARRRR",
    "predicted": "RRRRRRRR"
   },
   {
    "kind": "private",
-   "changes": "parameters-null + parameters-string + seed-tag-explicit",
-   "times": 1,
-   "base": "private/ML-KEM-768/seed",
+   "changes": "private-key-in-pieces + seed-tag-explicit",
+   "times": 39,
+   "base": "private/ML-DSA-65/seed",
+   "pattern": "AAARRRRR",
+   "predicted": "RRRARRRR"
+  },
+  {
+   "kind": "public",
+   "changes": "public-key-one-long + public-key-one-short",
+   "times": 36,
+   "base": "public/ML-DSA-87",
+   "pattern": "AAAAAAAA",
+   "predicted": "RRRRRRRR"
+  },
+  {
+   "kind": "private",
+   "changes": "long-length-inside + private-key-in-pieces",
+   "times": 29,
+   "base": "private/ML-DSA-44/expanded",
+   "pattern": "AAAAuuuA",
+   "predicted": "RRRAuuuR"
+  },
+  {
+   "kind": "private",
+   "changes": "long-length-private-key + parameters-null + parameters-string",
+   "times": 28,
+   "base": "private/ML-KEM-512/both",
+   "pattern": "RRRRuuuR",
+   "predicted": "RRRAuuuR"
+  },
+  {
+   "kind": "private",
+   "changes": "seed-one-long + seed-one-short",
+   "times": 26,
+   "base": "private/ML-DSA-44/seed",
+   "pattern": "AAAAAAAA",
+   "predicted": "RRRRRRRR"
+  },
+  {
+   "kind": "private",
+   "changes": "long-length-outside + parameters-null + parameters-string",
+   "times": 25,
+   "base": "private/ML-KEM-1024/both",
+   "pattern": "RRRRuuuR",
+   "predicted": "RRRAuuuR"
+  },
+  {
+   "kind": "private",
+   "changes": "parameters-null + parameters-string + private-key-in-pieces",
+   "times": 24,
+   "base": "private/ML-KEM-1024/both",
+   "pattern": "RRRRuuuR",
+   "predicted": "RRRAuuuR"
+  },
+  {
+   "kind": "public",
+   "changes": "long-length-outside + parameters-null + parameters-string",
+   "times": 21,
+   "base": "public/ML-KEM-768",
    "pattern": "RRRRuRRR",
    "predicted": "RRRAuRRR"
   },
   {
+   "kind": "private",
+   "changes": "bare-seed + private-key-in-pieces",
+   "times": 20,
+   "base": "private/ML-DSA-65/seed",
+   "pattern": "RRRRRRRR",
+   "predicted": "AAAARRRR"
+  },
+  {
    "kind": "cert",
-   "changes": "key-usage-of-other-family + signature-with-unused-bit",
-   "times": 1,
+   "changes": "parameters-null + parameters-string",
+   "times": 20,
+   "base": "cert/ML-DSA-87",
+   "pattern": "RRRRRRRR",
+   "predicted": "RRRARRRR"
+  },
+  {
+   "kind": "private",
+   "changes": "byte-after-the-end",
+   "times": 17,
+   "base": "private/ML-KEM-768/seed",
+   "pattern": "AAARuRRR",
+   "predicted": "RRRRuRRR"
+  },
+  {
+   "kind": "private",
+   "changes": "expanded-one-long + expanded-one-short",
+   "times": 17,
+   "base": "private/ML-DSA-87/expanded",
+   "pattern": "RRRAuuuR",
+   "predicted": "RRRRuuuR"
+  },
+  {
+   "kind": "private",
+   "changes": "seed-as-plain-string + seed-tag-explicit",
+   "times": 17,
+   "base": "private/ML-DSA-87/seed",
+   "pattern": "RRRRuRRR",
+   "predicted": "RRRAuRRR"
+  },
+  {
+   "kind": "private",
+   "changes": "endless-outside + parameters-null + parameters-string",
+   "times": 17,
+   "base": "private/ML-KEM-768/seed+public",
+   "pattern": "RRRRuRRR",
+   "predicted": "RRRAuRRR"
+  },
+  {
+   "kind": "private",
+   "changes": "unknown-field-at-the-end",
+   "times": 16,
+   "base": "private/ML-KEM-768/seed+public",
+   "pattern": "RRRRuRRA",
+   "predicted": "RRRRuRRR"
+  },
+  {
+   "kind": "private",
+   "changes": "bare-expanded + private-key-in-pieces",
+   "times": 15,
+   "base": "private/ML-KEM-768/expanded",
+   "pattern": "RRRRuuuR",
+   "predicted": "AAAAuuuR"
+  },
+  {
+   "kind": "cert",
+   "changes": "outer-label-null + signature-labels-null",
+   "times": 15,
+   "base": "cert/ML-KEM-1024",
+   "pattern": "RRRRuRRR",
+   "predicted": "AAAAuARR"
+  },
+  {
+   "kind": "cert",
+   "changes": "version-1-with-extensions",
+   "times": 15,
    "base": "cert/ML-DSA-44",
-   "pattern": "RRRRRRAR",
+   "pattern": "AAARARRR",
+   "predicted": "AAARRRRR"
+  },
+  {
+   "kind": "public",
+   "changes": "parameters-string",
+   "times": 14,
+   "base": "public/ML-DSA-44",
+   "pattern": "RRRARRRR",
    "predicted": "RRRRRRRR"
+  },
+  {
+   "kind": "public",
+   "changes": "long-length-public-key + parameters-null + parameters-string",
+   "times": 14,
+   "base": "public/ML-KEM-512",
+   "pattern": "RRRRuRuR",
+   "predicted": "RRRAuRuR"
+  },
+  {
+   "kind": "cert",
+   "changes": "key-usage-missing + key-usage-mixed",
+   "times": 14,
+   "base": "cert/ML-KEM-512",
+   "pattern": "AAAAuAuA",
+   "predicted": "AAAAuAuR"
   }
  ]
 }

@@ -195,7 +195,7 @@ def build(folder):
     html = k.page("Where crypto libraries disagree about the same key file", lead,
         k.tiles([(found["singles"], "files with one named change", f"On {found['disagreeing']} of them the readers disagree"),
                  (f"{bugs} / {choices} / {unclear}", "bug / allowed choice / unclear rule", f"The {len(found['findings'])} findings, sorted by the sentence that decides them"),
-                 (mixes["applicable"], "random mixes of two to four changes", f"In {mixes['minutes']} minutes, with no crash and no new kind of cause"),
+                 (mixes["applicable"], "random mixes of two to four changes", f"In {mixes['minutes']} minutes, without a crash"),
                  (f"{same} of {len(rows)}", "answers confirmed with the libraries' own tools", "The rest is explained below")]),
         k.section("The findings at a glance", overview, note="Each row is the smallest file that shows the finding. OpenSSL was asked with default settings and with two others. With retain_seed=no it never answered differently, so that column is left out."),
         k.section("The one that breaks a rule" if bugs == 1 else "Bugs", k.raw(STYLE + "".join(parts["bug"]))),

@@ -36,7 +36,7 @@ def story(found):
     return storykit.story(
         "The Six Judges and the Wobbly Key",
         [(key(), "Kiki", "She is a key that keeps secrets.", "A post-quantum private key file"), (fox, "Fiddle", "He changes one tiny thing.", "The DER editor"),
-         (dog, "Posty", "He brings everyone the same key.", "The dispatcher"), (judges(), "The six judges", "They say yes or no.", "Five crypto libraries, such as OpenSSL, and a strict reader"),
+         (dog, "Posty", "He brings everyone the same key.", "The dispatcher"), (d.g(0, -10, .5, judges()), "The six judges", "They say yes or no.", "Five crypto libraries, such as OpenSSL, and a strict reader"),
          (owl, "Olive", "She spots answers that differ.", "The comparator"), (d.book(m="happy"), "The rule book", "It says how a key must look.", "The standards, RFC 9881 and RFC 5280")],
         {"kiki": (0, 0, 1, key(), .68, "Kiki", "Valid key file"), "fox": (1, 0, 1, fox, .7, "Fiddle", "DER editor"), "dog": (2, 0, 1, dog, .7, "Posty", "Dispatcher"),
          "judges": (3, 0, 1, judges(), .44, "Six judges", "Five libraries, one strict reader"), "owl": (3, 1, 1, owl, .7, "Olive", "Comparator"), "small": (2, 1, 1, puzzle, .78, "Small puzzle", "Minimiser"),
