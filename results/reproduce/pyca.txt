@@ -1,0 +1,51 @@
+pyca seed-of-another-key.private refused refused: Could not deserialize key data. The data may be in an incorrect format, it may be encrypted with an unsupported algorithm, or it may be an unsupported 
+pyca only-d-differs.private refused refused: Unknown key type: 2.16.840.1.101.3.4.4.1 
+pyca only-K-differs.private refused refused: Could not deserialize key data. The data may be in an incorrect format, it may be encrypted with an unsupported algorithm, or it may be an unsupported 
+pyca seed-as-plain-string.private refused refused: Could not deserialize key data. The data may be in an incorrect format, it may be encrypted with an unsupported algorithm, or it may be an unsupported 
+pyca seed-tag-explicit.private refused refused: Could not deserialize key data. The data may be in an incorrect format, it may be encrypted with an unsupported algorithm, or it may be an unsupported 
+pyca bare-seed.private refused refused: Could not deserialize key data. The data may be in an incorrect format, it may be encrypted with an unsupported algorithm, or it may be an unsupported 
+pyca bare-expanded.private refused refused: Unknown key type: 2.16.840.1.101.3.4.4.1 
+pyca parameters-null.private refused refused: Could not deserialize key data. The data may be in an incorrect format, it may be encrypted with an unsupported algorithm, or it may be an unsupported 
+pyca parameters-null.public refused refused: Could not deserialize key data. The data may be in an incorrect format, it may be encrypted with an unsupported algorithm, or it may be an unsupported 
+pyca parameters-null.cert refused refused: error parsing asn1 value: ParseError { kind: ExtraData, location: ["Certificate::tbs_cert", "TbsCertificate::spki", "SubjectPublicKeyInfo::algorithm"] 
+pyca parameters-string.private refused refused: Could not deserialize key data. The data may be in an incorrect format, it may be encrypted with an unsupported algorithm, or it may be an unsupported 
+pyca parameters-string.public refused refused: Could not deserialize key data. The data may be in an incorrect format, it may be encrypted with an unsupported algorithm, or it may be an unsupported 
+pyca parameters-string.cert refused refused: error parsing asn1 value: ParseError { kind: ExtraData, location: ["Certificate::tbs_cert", "TbsCertificate::spki", "SubjectPublicKeyInfo::algorithm"] 
+pyca label-of-another-size.private refused refused: Invalid key 
+pyca byte-after-the-end.private refused refused: Could not deserialize key data. The data may be in an incorrect format, it may be encrypted with an unsupported algorithm, or it may be an unsupported 
+pyca byte-after-the-end.public refused refused: Could not deserialize key data. The data may be in an incorrect format, it may be encrypted with an unsupported algorithm, or it may be an unsupported 
+pyca byte-after-the-end.cert refused refused: error parsing asn1 value: ParseError { kind: ExtraData } 
+pyca unknown-field-at-the-end.private refused refused: Could not deserialize key data. The data may be in an incorrect format, it may be encrypted with an unsupported algorithm, or it may be an unsupported 
+pyca long-length-outside.private refused refused: Could not deserialize key data. The data may be in an incorrect format, it may be encrypted with an unsupported algorithm, or it may be an unsupported 
+pyca long-length-outside.public refused refused: Could not deserialize key data. The data may be in an incorrect format, it may be encrypted with an unsupported algorithm, or it may be an unsupported 
+pyca long-length-outside.cert refused refused: error parsing asn1 value: ParseError { kind: InvalidLength } 
+pyca long-length-private-key.private refused refused: Could not deserialize key data. The data may be in an incorrect format, it may be encrypted with an unsupported algorithm, or it may be an unsupported 
+pyca long-length-inside.private refused refused: Could not deserialize key data. The data may be in an incorrect format, it may be encrypted with an unsupported algorithm, or it may be an unsupported 
+pyca long-length-public-key.public refused refused: Could not deserialize key data. The data may be in an incorrect format, it may be encrypted with an unsupported algorithm, or it may be an unsupported 
+pyca long-length-public-key.cert refused refused: error parsing asn1 value: ParseError { kind: InvalidLength, location: ["Certificate::tbs_cert", "TbsCertificate::spki", "SubjectPublicKeyInfo::subject_
+pyca endless-outside.private refused refused: Could not deserialize key data. The data may be in an incorrect format, it may be encrypted with an unsupported algorithm, or it may be an unsupported 
+pyca endless-outside.public refused refused: Could not deserialize key data. The data may be in an incorrect format, it may be encrypted with an unsupported algorithm, or it may be an unsupported 
+pyca endless-outside.cert refused refused: error parsing asn1 value: ParseError { kind: InvalidLength } 
+pyca private-key-in-pieces.private refused refused: Could not deserialize key data. The data may be in an incorrect format, it may be encrypted with an unsupported algorithm, or it may be an unsupported 
+pyca one-unused-bit.public refused refused: Invalid key 
+pyca signature-with-unused-bit.cert accepted accepted 
+pyca true-written-as-01.cert refused refused: error parsing asn1 value: ParseError { kind: InvalidValue, location: ["Certificate::tbs_cert", "TbsCertificate::raw_extensions", 0, "Extension::critica
+pyca false-written-out.cert refused refused: error parsing asn1 value: ParseError { kind: EncodedDefault, location: ["Certificate::tbs_cert", "TbsCertificate::raw_extensions", 1, "Extension::criti
+pyca version-1-with-public-key.private refused refused: Invalid key 
+pyca version-2-without-public-key.private accepted accepted 
+pyca version-unknown.private refused refused: Invalid key 
+pyca public-field-of-another-key.private refused refused: Invalid key 
+pyca public-field-one-short.private refused refused: Invalid key 
+pyca t0-differs.private refused refused: Could not deserialize key data. The data may be in an incorrect format, it may be encrypted with an unsupported algorithm, or it may be an unsupported 
+pyca secret-differs.private refused refused: Unknown key type: 2.16.840.1.101.3.4.4.1 
+pyca public-half-of-another-key.private refused refused: Unknown key type: 2.16.840.1.101.3.4.4.1 
+pyca secret-value-too-large.private refused refused: Unknown key type: 2.16.840.1.101.3.4.4.1 
+pyca key-usage-of-other-family.cert accepted accepted 
+pyca key-usage-mixed.cert accepted accepted 
+pyca key-usage-empty.cert accepted accepted 
+pyca signature-labels-null.cert refused refused: error parsing asn1 value: ParseError { kind: ExtraData, location: ["Certificate::tbs_cert", "TbsCertificate::signature_alg"] } 
+pyca outer-label-null.cert refused refused: error parsing asn1 value: ParseError { kind: ExtraData, location: ["Certificate::signature_alg"] } 
+pyca labels-differ.cert refused refused: Inner and outer signature algorithms do not match. This is an invalid certificate. 
+pyca public-key-wrapped.public refused refused: Invalid key 
+pyca public-key-wrapped.cert refused refused: Invalid key 
+pyca version-1-with-extensions.cert refused refused: error parsing asn1 value: ParseError { kind: EncodedDefault, location: ["Certificate::tbs_cert", "TbsCertificate::version"] } 

@@ -1,0 +1,108 @@
+{
+ "mixes": 1166,
+ "applicable": 1097,
+ "minutes": 0,
+ "silent": 0,
+ "different_keys": 0,
+ "disagreements": 187,
+ "one": 141,
+ "several": 46,
+ "as_predicted": 1080,
+ "undone": 7,
+ "interplay": 10,
+ "explained": {
+  "F09": 24,
+  "F15": 17,
+  "F05": 14,
+  "F10": 13,
+  "F14": 10,
+  "F07": 9,
+  "F06": 8,
+  "F12": 8,
+  "F16": 6,
+  "F21": 6,
+  "F23": 6,
+  "F08": 6,
+  "F13": 5,
+  "F11": 3,
+  "F24": 2,
+  "F04": 1,
+  "F01": 1,
+  "F20": 1,
+  "F03": 1
+ },
+ "together": [
+  {
+   "kind": "private",
+   "changes": "parameters-null + parameters-string + private-key-in-pieces",
+   "times": 2,
+   "base": "private/ML-KEM-1024/both",
+   "pattern": "RRRRuuuR",
+   "predicted": "RRRAuuuR"
+  },
+  {
+   "kind": "cert",
+   "changes": "false-written-out + key-usage-missing",
+   "times": 1,
+   "base": "cert/ML-DSA-44",
+   "pattern": "RRRRRRRA",
+   "predicted": "AAAAARRR"
+  },
+  {
+   "kind": "private",
+   "changes": "bare-expanded + parameters-null + parameters-string + t0-differs",
+   "times": 1,
+   "base": "private/ML-DSA-44/expanded",
+   "pattern": "RRRRuuuR",
+   "predicted": "RRRAuuuR"
+  },
+  {
+   "kind": "public",
+   "changes": "parameters-null + parameters-string",
+   "times": 1,
+   "base": "public/ML-DSA-65",
+   "pattern": "RRRRRRRR",
+   "predicted": "RRRARRRR"
+  },
+  {
+   "kind": "public",
+   "changes": "endless-outside + parameters-null + parameters-string",
+   "times": 1,
+   "base": "public/ML-DSA-44",
+   "pattern": "RRRRRRRR",
+   "predicted": "RRRARRRR"
+  },
+  {
+   "kind": "private",
+   "changes": "endless-outside + expanded-one-long + expanded-one-short",
+   "times": 1,
+   "base": "private/ML-KEM-1024/expanded",
+   "pattern": "AAAAuuuA",
+   "predicted": "RRRRuuuR"
+  },
+  {
+   "kind": "public",
+   "changes": "public-key-wrapped",
+   "times": 1,
+   "base": "public/ML-DSA-65",
+   "pattern": "RRRARRRR",
+   "predicted": "RRRRRRRR"
+  },
+  {
+   "kind": "private",
+   "changes": "parameters-null + parameters-string + seed-tag-explicit",
+   "times": 1,
+   "base": "private/ML-KEM-768/seed",
+   "pattern": "RRRRuRRR",
+   "predicted": "RRRAuRRR"
+  },
+  {
+   "kind": "cert",
+   "changes": "key-usage-of-other-family + signature-with-unused-bit",
+   "times": 1,
+   "base": "cert/ML-DSA-44",
+   "pattern": "RRRRRRAR",
+   "predicted": "RRRRRRRR"
+  }
+ ]
+}

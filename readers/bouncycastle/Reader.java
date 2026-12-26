@@ -23,14 +23,19 @@ public class Reader {
     static final Provider BC = new BouncyCastleProvider();
 
     static class Answer {
-        String verdict = "reject", step = "load", alg = "", fp = "", error = "";
+        String verdict = "reject", step = "load", alg = "", fp = "", error = "", note = "";
         Boolean pair = null;
         int rest = 0;
 
         String json() {
-            return String.format("{\"verdict\":\"%s\",\"step\":\"%s\",\"alg\":\"%s\",\"fp\":\"%s\",\"pair\":%s,\"rest\":%d,\"error\":\"%s\"}\n",
-                    verdict, step, alg, fp, pair, rest, clean(error));
+            return String.format("{\"verdict\":\"%s\",\"step\":\"%s\",\"alg\":\"%s\",\"fp\":\"%s\",\"pair\":%s,\"rest\":%d,\"error\":\"%s\",\"note\":\"%s\"}\n",
+                    verdict, step, alg, fp, pair, rest, clean(error), clean(note));
         }
+    }
+
+    /** The message alone, without the names of Java classes. */
+    static String say(Throwable e) {
+        return String.valueOf(e.getMessage()).replaceAll("([a-z]+\\.)+[A-Za-z$]+(Exception|Error): ", "");
     }
 
     static String clean(String s) {
@@ -117,9 +122,9 @@ public class Reader {
             a.error = "crashed: " + e;
         } catch (Throwable e) {
             a.verdict = "reject";
-            a.error = e.toString() + (e.getCause() == null ? "" : " / " + e.getCause());
-            // Exceptions that the interfaces declare are an ordinary "no". Anything else is worth a note.
-            if (!(e instanceof GeneralSecurityException || e instanceof IOException || e instanceof IllegalArgumentException)) a.error = "undeclared: " + a.error;
+            a.error = say(e) + (e.getCause() == null ? "" : " / " + say(e.getCause()));
+            // Exceptions that the interfaces declare are an ordinary "no". Anything else gets a note, and the tester keeps notes out of the public results.
+            if (!(e instanceof GeneralSecurityException || e instanceof IOException || e instanceof IllegalArgumentException)) a.note = e.toString();
         }
         return a;
     }

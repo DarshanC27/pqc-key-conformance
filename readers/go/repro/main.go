@@ -1,7 +1,9 @@
 // repro reads one file with Go's own crypto/x509 and prints what it says. Usage: repro private|public|cert < file.der
+// Or it writes a new private key the way Go does it unless told otherwise: repro write > file.der (ML-DSA-65).
 package main
 
 import (
+	"crypto/mldsa"
 	"crypto/x509"
 	"fmt"
 	"io"
@@ -9,6 +11,18 @@ import (
 )
 
 func main() {
+	if os.Args[1] == "write" {
+		key, err := mldsa.GenerateKey(mldsa.MLDSA65())
+		if err != nil {
+			panic(err)
+		}
+		file, err := x509.MarshalPKCS8PrivateKey(key)
+		if err != nil {
+			panic(err)
+		}
+		os.Stdout.Write(file)
+		return
+	}
 	file, _ := io.ReadAll(os.Stdin)
 	var err error
 	switch os.Args[1] {

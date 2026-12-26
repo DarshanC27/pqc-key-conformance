@@ -1,0 +1,222 @@
+# Every disagreement found, sorted by hand. The tests fail if a disagreement in the saved run is missing here.
+#
+# bug             The library breaks a sentence that tells the reader what to do, or it returns a key that isn't in the file.
+# allowed choice  A sentence with SHOULD, should or MAY, or one that describes both behaviours, leaves it to the library.
+# unclear rule    The standard says how the file must look. It doesn't say what a reader must do when a file breaks that rule,
+#                 or two sentences point in different directions.
+
+- id: F01
+  title: Go loads a different key than the one in the file
+  label: bug
+  edits: [one-unused-bit]
+  kinds: [public]
+  rules: [raw-public-key]
+  why: "RFC 9881 says that the bit string contains the bytes of the public key. Here the bit string says that its last bit doesn't count, so it isn't a whole number of bytes. Four libraries refuse. Go moves the whole string one bit to the right, puts a 0 in front, and accepts. The key it returns has other bytes than the file."
+  means: "No attacker gains anything that we can see: whoever makes such a file could just as well send another key. But a damaged file turns into a wrong key without an error."
+
+- id: F02
+  title: With one setting, OpenSSL loads two halves that don't match
+  label: allowed choice
+  edits: [seed-of-another-key, only-K-differs]
+  kinds: [private]
+  rules: [seed-check, seed-mismatch]
+  why: "A private key file may hold both the seed and the expanded key. RFC 9881 says that the recipient SHOULD check that they match, and MUST refuse only if it did the check. OpenSSL checks by default and refuses. With ml-dsa.prefer_seed=no it uses the expanded key and skips the check, which the word SHOULD allows."
+  means: "Two programs can read one file and end up with two different keys. Keep the default setting."
+
+- id: F03
+  title: For ML-KEM the same setting still compares half of the seed
+  label: allowed choice
+  edits: [only-d-differs]
+  kinds: [private]
+  rules: [seed-check-kem, derived-from-seed-kem]
+  why: "An ML-KEM seed has two halves, d and z. With ml-kem.prefer_seed=no OpenSSL refuses a file whose z differs from the expanded key, and accepts one where only d differs. Its manual says that the seed is ignored with this setting. RFC 9935 says SHOULD for the whole check, so both are allowed."
+  means: "The two algorithms behave differently under the same setting, and the manual describes only one of them."
+
+- id: F04
+  title: Three libraries ignore the public key stored next to the private key
+  label: allowed choice
+  edits: [public-field-of-another-key, public-field-one-short, label-of-another-size]
+  kinds: [private]
+  rules: [public-field-check, public-field]
+  why: "A private key file may carry its public key in an extra field. RFC 9881 says it MAY be included to allow a consistency check, but doesn't ask the reader to do that check. OpenSSL, Go and RustCrypto skip the field, even if it has the wrong length. Bouncy Castle, Python cryptography and the strict reader compare it and refuse."
+  means: "The private key itself is right in all cases. A wrong public key beside it goes unnoticed in three libraries. In one of the three changes the label names another size: the seed then makes a valid key of that size, and only the ignored field shows the mistake."
+
+- id: F05
+  title: Bouncy Castle reads seeds that carry the wrong tag
+  label: allowed choice
+  edits: [seed-as-plain-string, seed-tag-explicit]
+  kinds: [private]
+  rules: [tag-decides, choice]
+  why: "RFC 9881 says that readers should go by the tag and not by the length. Bouncy Castle also accepts a 32-byte seed with the tag of an expanded key. The word is should, so this is advice and not a duty."
+  means: "A file that only Bouncy Castle can read looks fine until it reaches another library."
+
+- id: F06
+  title: OpenSSL and Bouncy Castle still read keys without an inner tag
+  label: allowed choice
+  edits: [bare-seed, bare-expanded]
+  kinds: [private]
+  rules: [choice, tag-decides]
+  why: "Here the seed or the expanded key stands in the file as it is. OpenSSL's manual calls these forms legacy and lists them as bare-seed and bare-priv. RFC 9881 names three forms, and these aren't among them. It advises readers to go by the tag, but the word is should."
+  means: "Old files still open in two libraries and fail in the others."
+
+- id: F07
+  title: Bouncy Castle loads ML-KEM keys whose parts don't belong together
+  label: allowed choice
+  edits: [secret-differs, public-half-of-another-key, secret-value-too-large]
+  kinds: [private]
+  rules: [hash-check, no-guarantee]
+  why: "RFC 9935 demands a hash check on an expanded ML-KEM key. All three changed files pass it. FIPS 203 itself says that this check does not guarantee a proper key. Bouncy Castle does what the standard asks. OpenSSL and the strict reader do more and refuse."
+  means: "The key loads, but what others encrypt for its public key can't be opened. A test encryption after loading shows it at once."
+
+- id: F08
+  title: Version 2 without a public key is accepted by most
+  label: allowed choice
+  edits: [version-2-without-public-key]
+  kinds: [private]
+  rules: [version-should, version]
+  why: "Version 2 stands for a file with a public key field. RFC 5958 says in one place that the version is set to v1 without it, and in another that it should be v1. RustCrypto and the strict reader refuse, and the other four accept."
+  means: "The key is right in every library that loads it."
+
+- id: F09
+  title: A label with parameters, where the standard wants none
+  label: unclear rule
+  edits: [parameters-null, parameters-string]
+  kinds: [private, public, cert]
+  rules: [parameters-dsa, parameters-kem]
+  why: "The parameters MUST be absent. That sentence is about the file. No sentence says that a reader has to refuse a file that has them. Bouncy Castle accepts them everywhere. RustCrypto refuses them for ML-DSA and accepts them for ML-KEM."
+  means: "A program that writes NULL here, as is normal for RSA keys, makes files that most libraries refuse."
+
+- id: F10
+  title: One byte after the end of the file
+  label: unclear rule
+  edits: [byte-after-the-end]
+  kinds: [private, public, cert]
+  rules: [nothing-after]
+  why: "We found no sentence about bytes that follow the structure. OpenSSL reads one structure and tells the program how much it used. Go does not mention the extra byte for private keys, and refuses it for public keys and certificates. Bouncy Castle leaves it in the stream for certificates and refuses it for keys."
+  means: "Whoever compares files byte for byte, for example by a hash, can see two files where the library sees one key."
+
+- id: F11
+  title: An unknown field at the end of a private key
+  label: unclear rule
+  edits: [unknown-field-at-the-end]
+  kinds: [private]
+  rules: [more-fields]
+  why: "The definition in RFC 5958 ends with three dots, which leave room for later fields. The text doesn't say what a reader does with a field it doesn't know. Go and the strict reader skip it, and four libraries refuse."
+  means: "If a later version of the standard adds a field, only some libraries will still read the file."
+
+- id: F12
+  title: Private keys with BER lengths
+  label: unclear rule
+  edits: [long-length-outside, long-length-private-key, endless-outside, private-key-in-pieces]
+  kinds: [private]
+  rules: [ber-encrypted, text-private]
+  why: "BER allows several ways to write one length, and DER only the shortest. RFC 5958 demands that readers support BER, but only where it describes encrypted keys. RFC 7468 allows BER for keys in text form. For a plain binary key we found no sentence. OpenSSL, Bouncy Castle and the strict reader accept BER, and Go, RustCrypto and Python cryptography refuse it."
+  means: "DER is safe everywhere. Software that writes BER can't count on being read."
+
+- id: F13
+  title: Public keys with BER lengths
+  label: unclear rule
+  edits: [long-length-outside, long-length-public-key, endless-outside]
+  kinds: [public]
+  rules: [text-public]
+  why: "RFC 7468 allows BER for a public key in text form. Nothing we read settles it for a binary file. Only Bouncy Castle and the strict reader accept it. OpenSSL refuses it here, although it accepts the same thing for private keys and certificates."
+  means: "One library gives two answers to the same question, depending on the kind of file."
+
+- id: F14
+  title: Certificates with BER lengths
+  label: unclear rule
+  edits: [long-length-outside, long-length-public-key, endless-outside]
+  kinds: [cert]
+  rules: [der-certificate, text-certificate]
+  why: "RFC 9881 says that certificates use DER. RFC 7468 says that a certificate in text form MUST be BER, with DER strongly preferred. OpenSSL and Bouncy Castle accept a BER length around the certificate, and the others refuse. If the length sits in the signed part of an ML-DSA certificate, the signature check notices it."
+  means: "The outer length isn't signed. The same certificate can exist as two files with two hashes."
+
+- id: F15
+  title: A long length right around the key itself
+  label: unclear rule
+  edits: [long-length-inside]
+  kinds: [private]
+  rules: [choice, choice-kem]
+  why: "Both RFCs say that the inner structure is DER. That is about the file, and no sentence tells the reader to refuse BER there. Only Bouncy Castle accepts it. OpenSSL accepts BER one level further out, but not here."
+  means: "The key is the same in every reader that loads it."
+
+- id: F16
+  title: Go doesn't look at the version number
+  label: unclear rule
+  edits: [version-1-with-public-key, version-unknown]
+  kinds: [private]
+  rules: [version, version-should]
+  why: "With a public key field the version must be v2. That sentence tells the writer what to set. Go reads a file that says version 1, or a version that no standard defines, and all others refuse."
+  means: "The key is right. A file from a future version would be read as if nothing had changed."
+
+- id: F17
+  title: A stored value that doesn't follow from the secret
+  label: unclear rule
+  edits: [t0-differs]
+  kinds: [private]
+  rules: [derived-from-seed, may-go-unnoticed]
+  why: "The expanded ML-DSA key stores t0, which can be computed from the rest. RFC 9881 shows such a file in its appendix and says that some implementations won't notice. It doesn't say that they have to. Bouncy Castle loads it, and OpenSSL and the strict reader refuse."
+  means: "Signatures made with the key still passed the check in our test of one message."
+
+- id: F18
+  title: A key usage that the standard forbids
+  label: unclear rule
+  edits: [key-usage-of-other-family, key-usage-mixed, key-usage-empty]
+  kinds: [cert]
+  rules: [usage-dsa, usage-kem, usage-one-bit]
+  why: "An ML-DSA certificate must not be marked for encryption, and an ML-KEM certificate must be marked for nothing else. All five libraries load such certificates. The sentences are about the certificate, and none says who has to check it. A program can still check the key usage itself."
+  means: "Loading a certificate doesn't tell you that its key usage makes sense. Only the strict reader refuses here."
+
+- id: F19
+  title: NULL in both signature labels
+  label: unclear rule
+  edits: [signature-labels-null]
+  kinds: [cert]
+  rules: [signature-label]
+  why: "The same rule as for the key label, in another place: the parameters MUST be absent. OpenSSL, Bouncy Castle and RustCrypto accept NULL here. Go says that it doesn't know the algorithm. Python cryptography and the strict reader refuse."
+  means: "OpenSSL refuses NULL in the label of the key and accepts it in the label of the signature."
+
+- id: F20
+  title: Two signature labels that aren't the same
+  label: unclear rule
+  edits: [outer-label-null, labels-differ]
+  kinds: [cert]
+  rules: [same-label]
+  why: "A certificate names its signature algorithm twice, and both MUST be the same. For ML-DSA the test certificate signs itself, so the signature can be checked, and four libraries refuse. The RustCrypto crate for certificates has no function that checks a signature. Our reader joins two crates for that, and neither compares the labels. The ML-KEM certificate is signed by a key that isn't in the file, so nothing is checked at loading, and most accept."
+  means: "With RustCrypto, the program that checks a signature has to compare the two labels itself."
+
+- id: F21
+  title: TRUE and FALSE written in a way DER doesn't allow
+  label: unclear rule
+  edits: [true-written-as-01, false-written-out]
+  kinds: [cert]
+  rules: [der-certificate, integer-shortest]
+  why: "DER writes TRUE as FF and leaves out a FALSE that is the default. RFC 5280 says that the signed part is DER. It doesn't say that a reader has to check this. Some libraries accept. Bouncy Castle and RustCrypto write the signed part again before they check an ML-DSA signature, so there the check fails later."
+  means: "The same certificate can load in one library and fail in another, and the error message then speaks of a bad signature."
+
+- id: F22
+  title: A signature with an unused bit
+  label: unclear rule
+  edits: [signature-with-unused-bit]
+  kinds: [cert]
+  rules: [signature-valid]
+  why: "This is only seen on ML-KEM certificates. Their signature can't be checked at loading, because the key that made it isn't in the file. OpenSSL, Bouncy Castle, RustCrypto and Python cryptography load the certificate, and only the strict reader refuses. No sentence says that it has to be noticed at this point. With ML-DSA certificates, where the signature is checked, everyone refuses."
+  means: "Loading isn't checking. The signature still has to be verified with the key of the issuer."
+
+- id: F23
+  title: A public key wrapped once more
+  label: unclear rule
+  edits: [public-key-wrapped]
+  kinds: [public, cert]
+  rules: [raw-public-key]
+  why: "RFC 9881 says that the bit string contains the raw bytes. Here they stand inside one more OCTET STRING. Bouncy Castle unwraps them for ML-DSA and refuses for ML-KEM, and all others refuse. The sentence is about the file."
+  means: "The key is the right one. Files written this way work with one library only."
+
+- id: F24
+  title: Extensions in a certificate that says version 1
+  label: unclear rule
+  edits: [version-1-with-extensions]
+  kinds: [cert]
+  rules: [x509-version]
+  why: "Only version 3 has extensions, and RFC 5280 says that the version MUST be 3 then. That sentence is about the certificate. OpenSSL and Go accept. Bouncy Castle, Python cryptography and the strict reader refuse. RustCrypto accepts for ML-KEM, and for ML-DSA its signature check fails."
+  means: "The certificate opens in some libraries and not in others, with the same key inside."

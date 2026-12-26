@@ -1,0 +1,5 @@
+# Where a library's own tool gives another answer than our reader, and why. The tests fail on any difference that isn't listed here.
+- where: [openssl, key-usage-of-other-family.cert]
+  why: "openssl verify also checks that the key usage allows signing certificates. Loading the certificate and checking its signature doesn't."
+- where: [openssl, key-usage-empty.cert]
+  why: "The same check in openssl verify."

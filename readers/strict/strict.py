@@ -216,13 +216,15 @@ def private(data):
 
 
 def public(data, der_rule="one-structure"):
-    outer, rest = read(data, der_rule)
+    """On its own a public key may be BER (RFC 7468, section 13). Inside a certificate it must be DER."""
+    ber = der_rule == "one-structure"
+    outer, rest = read(data, der_rule, ber)
     if rest:
         raise Broken("nothing-after", f"{len(rest)} bytes after the end")
-    parts = several(outer.body, der_rule)
+    parts = several(outer.body, der_rule, ber)
     if outer.tag != 0x30 or len(parts) != 2:
         raise Broken(der_rule, "not a SubjectPublicKeyInfo")
-    alg = label(parts[0], "label-in-certificate" if der_rule == "der-certificate" else "label")
+    alg = label(parts[0], "label" if ber else "label-in-certificate", ber)
     if parts[1].tag != 0x03:
         raise Broken(der_rule, "the public key isn't a BIT STRING")
     raw = public_key(bit_string(parts[1].body, "raw-public-key"), alg, "raw-public-key")

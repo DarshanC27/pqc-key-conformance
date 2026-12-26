@@ -1,0 +1,146 @@
+[
+ {
+  "writer": "openssl",
+  "alg": "ML-DSA-65",
+  "bytes": 4098,
+  "form": "both",
+  "opens": {
+   "openssl": true,
+   "openssl-prefer": true,
+   "openssl-retain": true,
+   "bouncycastle": true,
+   "go": false,
+   "rustcrypto": false,
+   "pyca": false,
+   "strict": true
+  }
+ },
+ {
+  "writer": "openssl",
+  "alg": "ML-KEM-768",
+  "bytes": 2498,
+  "form": "both",
+  "opens": {
+   "openssl": true,
+   "openssl-prefer": true,
+   "openssl-retain": true,
+   "bouncycastle": true,
+   "go": false,
+   "rustcrypto": false,
+   "pyca": false,
+   "strict": true
+  }
+ },
+ {
+  "writer": "bouncycastle",
+  "alg": "ML-DSA-65",
+  "bytes": 4098,
+  "form": "both",
+  "opens": {
+   "openssl": true,
+   "openssl-prefer": true,
+   "openssl-retain": true,
+   "bouncycastle": true,
+   "go": false,
+   "rustcrypto": false,
+   "pyca": false,
+   "strict": true
+  }
+ },
+ {
+  "writer": "bouncycastle",
+  "alg": "ML-KEM-768",
+  "bytes": 2498,
+  "form": "both",
+  "opens": {
+   "openssl": true,
+   "openssl-prefer": true,
+   "openssl-retain": true,
+   "bouncycastle": true,
+   "go": false,
+   "rustcrypto": false,
+   "pyca": false,
+   "strict": true
+  }
+ },
+ {
+  "writer": "go",
+  "alg": "ML-DSA-65",
+  "bytes": 54,
+  "form": "seed",
+  "opens": {
+   "openssl": true,
+   "openssl-prefer": true,
+   "openssl-retain": true,
+   "bouncycastle": true,
+   "go": true,
+   "rustcrypto": true,
+   "pyca": true,
+   "strict": true
+  }
+ },
+ {
+  "writer": "rustcrypto",
+  "alg": "ML-DSA-65",
+  "bytes": 54,
+  "form": "seed",
+  "opens": {
+   "openssl": true,
+   "openssl-prefer": true,
+   "openssl-retain": true,
+   "bouncycastle": true,
+   "go": true,
+   "rustcrypto": true,
+   "pyca": true,
+   "strict": true
+  }
+ },
+ {
+  "writer": "rustcrypto",
+  "alg": "ML-KEM-768",
+  "bytes": 86,
+  "form": "seed",
+  "opens": {
+   "openssl": true,
+   "openssl-prefer": true,
+   "openssl-retain": true,
+   "bouncycastle": true,
+   "go": false,
+   "rustcrypto": true,
+   "pyca": true,
+   "strict": true
+  }
+ },
+ {
+  "writer": "pyca",
+  "alg": "ML-DSA-65",
+  "bytes": 54,
+  "form": "seed",
+  "opens": {
+   "openssl": true,
+   "openssl-prefer": true,
+   "openssl-retain": true,
+   "bouncycastle": true,
+   "go": true,
+   "rustcrypto": true,
+   "pyca": true,
+   "strict": true
+  }
+ },
+ {
+  "writer": "pyca",
+  "alg": "ML-KEM-768",
+  "bytes": 86,
+  "form": "seed",
+  "opens": {
+   "openssl": true,
+   "openssl-prefer": true,
+   "openssl-retain": true,
+   "bouncycastle": true,
+   "go": false,
+   "rustcrypto": true,
+   "pyca": true,
+   "strict": true
+  }
+ }
+]

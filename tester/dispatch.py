@@ -15,6 +15,7 @@ READERS = {  # column: (address, setting, library, short label)
     "rustcrypto": ("10.77.2.24", 0, "RustCrypto", "RustCrypto"),
     "pyca": ("10.77.2.25", 0, "Python cryptography", "Python cryptography"),
     "strict": ("10.77.2.26", 0, "Strict reader", "Strict reader")}
+READERS_ORDER = list(READERS)
 VERDICTS = ("accept", "reject", "unsupported", "no_answer")
 
 

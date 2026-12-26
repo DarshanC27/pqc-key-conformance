@@ -18,10 +18,9 @@ class Edit:
         self.name, self.group, self.text, self.on, self.change = name, group, text, on, change
 
     def fits(self, base):
-        """"on" lists places such as "private/ML-DSA/both". A shorter one covers everything below it."""
+        """"on" lists places such as "private/ML-DSA/both". One that ends in "/" or stops at the family covers everything below it."""
         kind, alg, form = (base.split("/") + [""])[:3]
-        here = f"{kind}/{alg[:6]}/{form}"
-        return any(here.startswith(o) for o in self.on)
+        return bool({f"{kind}/", f"{kind}/{alg[:6]}", f"{kind}/{alg[:6]}/{form}"} & set(self.on))
 
 
 def edit(name, group, text, *on):
@@ -76,6 +75,12 @@ def _(f):
 def _(f):
     node = plain(f.choice[0])
     node.value = flip(node.value, 40)
+
+
+@edit("only-d-differs", HALVES, "The first 32 bytes of the seed (d) differ, and the last 32 (z) still match", "private/ML-KEM/both")
+def _(f):
+    node = plain(f.choice[0])
+    node.value = flip(node.value, 0)
 
 
 @edit("only-K-differs", HALVES, "The value K in the expanded key differs. The public key stays the same", "private/ML-DSA/both")

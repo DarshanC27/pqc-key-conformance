@@ -8,7 +8,7 @@ RUN --mount=type=secret,id=extra_ca,required=false \
  && for jar in $(cut -c67- jars.sha256); do a=${jar%-1.87.jar}; \
       curl -fsSL --retry 3 --cacert /tmp/ca.pem -o "$jar" "https://repo1.maven.org/maven2/org/bouncycastle/$a/1.87/$jar" || exit 1; done \
  && sha256sum -c jars.sha256 && rm /tmp/ca.pem
-RUN jlink --add-modules java.base,java.naming,java.sql,jdk.crypto.ec --strip-debug --no-man-pages --no-header-files --compress zip-6 --output /jre
+RUN jlink --add-modules java.base,java.naming,java.sql,jdk.crypto.ec --strip-debug --no-man-pages --no-header-files --compress zip-6 --generate-cds-archive --output /jre
 COPY Reader.java Repro.java ./
 RUN mkdir /app && javac -J-Xmx300m -cp bcprov-jdk18on-1.87.jar -d /app Reader.java Repro.java && cp *.jar /app/
 

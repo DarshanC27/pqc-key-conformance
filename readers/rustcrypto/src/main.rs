@@ -144,10 +144,8 @@ fn certificate(file: &[u8]) -> Answer {
         (Ok(s), Ok(t)) => (s, t),
         (Err(e), _) | (_, Err(e)) => return no("reject", e),
     };
-    match cert.signature().as_bytes() {
-        Some(signature) => public(&spki, Some((&tbs, signature))),
-        None => no("reject", "the signature has unused bits"),
-    }
+    // An empty signature stands for one with unused bits. It matters only if there is a key to check it with.
+    public(&spki, Some((&tbs, cert.signature().as_bytes().unwrap_or(&[]))))
 }
 
 fn judge(kind: u8, file: &[u8]) -> Answer {

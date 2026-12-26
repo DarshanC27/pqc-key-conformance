@@ -1,0 +1,258 @@
+# Every rule this project uses, with the sentence it comes from.
+# level: MUST, SHOULD, MAY, "text" for a sentence without one of these words, or "none" if no sentence was found.
+# binds: "file" if the sentence says how a file must look, "reader" if it says what the program that reads it does.
+# Quotes are checked word for word against the published documents by check_quotes.py.
+
+# ---- Every file
+- id: one-structure
+  source: RFC 5958
+  section: "2"
+  level: text
+  binds: file
+  quote: "OneAsymmetricKey ::= SEQUENCE {"
+- id: nothing-after
+  source: RFC 5958, 5280, 7468, 9881 and 9935
+  section: "all"
+  level: none
+  binds: reader
+  quote: "No sentence in these documents says what to do with bytes that follow the end of the structure."
+- id: label
+  source: RFC 9881
+  section: "2"
+  level: text
+  binds: file
+  quote: "algorithm identifies the cryptographic algorithm with an object identifier (OID)."
+- id: label-in-certificate
+  source: RFC 9881
+  section: "4"
+  level: text
+  binds: file
+  quote: "algorithm is the algorithm identifier and parameters for the public key"
+
+# ---- Private keys
+- id: choice
+  source: RFC 9881
+  section: "6"
+  level: text
+  binds: file
+  quote: "the privateKey field in OneAsymmetricKey contains one of the following DER-encoded CHOICE structures."
+- id: choice-kem
+  source: RFC 9935
+  section: "6"
+  level: text
+  binds: file
+  quote: "the privateKey field in OneAsymmetricKey contains one of the following DER-encoded CHOICE structures."
+- id: tag-decides
+  source: RFC 9881
+  section: "6"
+  level: SHOULD
+  binds: reader
+  quote: "Implementations should use the context-specific tag IMPLICIT [0] (raw value 0x80) for seed, OCTET STRING (0x04) for expandedKey, and SEQUENCE (0x30) for both to parse the private key, rather than any other heuristic like length of the enclosing OCTET STRING."
+- id: any-form
+  source: RFC 9881
+  section: "6"
+  level: MAY
+  binds: reader
+  quote: "some may want to use and retain the seed and others may only support expanded private keys."
+- id: sizes
+  source: FIPS 204
+  section: "4"
+  level: text
+  binds: file
+  quote: "Sizes (in bytes) of keys and signatures of ML-DSA"
+- id: seed-mismatch
+  source: RFC 9881
+  section: "8.2"
+  level: MUST
+  binds: reader
+  quote: "If the check is done and the seed and the expandedKey are not consistent, the recipient MUST reject the private key as malformed."
+- id: seed-check
+  source: RFC 9881
+  section: "8.2"
+  level: SHOULD
+  binds: reader
+  quote: "the recipient SHOULD perform a seed consistency check"
+- id: seed-check-kem
+  source: RFC 9935
+  section: "8"
+  level: SHOULD
+  binds: reader
+  quote: "the recipient SHOULD perform a seed consistency check"
+- id: hash-check
+  source: RFC 9935
+  section: "8"
+  level: MUST
+  binds: reader
+  quote: "before use, a \"hash check\" MUST be performed."
+- id: no-guarantee
+  source: FIPS 203
+  section: "7.3"
+  level: text
+  binds: reader
+  quote: "this checking process does not guarantee that dk is a properly produced output of ML-KEM.KeyGen"
+- id: derived-from-seed
+  source: RFC 9881
+  section: "6"
+  level: text
+  binds: file
+  quote: "The expandedKey format contains the expanded private key that was derived from the seed."
+- id: derived-from-seed-kem
+  source: RFC 9935
+  section: "6"
+  level: text
+  binds: file
+  quote: "The expandedKey format contains the expanded private key that was derived from the seed."
+- id: may-go-unnoticed
+  source: RFC 9881
+  section: "C.4"
+  level: text
+  binds: reader
+  quote: "The second and third examples would not be detected by implementations that do not regenerate the public key from the private key"
+- id: range-of-s
+  source: FIPS 204
+  section: "7.2"
+  level: SHOULD
+  binds: reader
+  quote: "skDecode should only be run on inputs that come from trusted sources."
+- id: public-field
+  source: RFC 9881
+  section: "6"
+  level: text
+  binds: file
+  quote: "If present, the publicKey field will hold the encoded public key as defined in Section 4."
+- id: public-field-check
+  source: RFC 9881
+  section: "6"
+  level: MAY
+  binds: reader
+  quote: "they MAY be included to enable keypair consistency checks during import operations."
+- id: version
+  source: RFC 5958
+  section: "2"
+  level: text
+  binds: file
+  quote: "If publicKey is present, then version is set to v2 else version is set to v1."
+- id: version-should
+  source: RFC 5958
+  section: "2"
+  level: SHOULD
+  binds: file
+  quote: "the version must be v2, else the version should be v1"
+- id: more-fields
+  source: RFC 5958
+  section: "A"
+  level: text
+  binds: file
+  quote: "[[2: publicKey [1] PublicKey OPTIONAL ]], ..."
+- id: ber-encrypted
+  source: RFC 5958
+  section: "3"
+  level: MUST
+  binds: reader
+  quote: "Generators SHOULD use DER [X.690] and receivers MUST support BER [X.690], which also includes DER [X.690]."
+- id: text-private
+  source: RFC 7468
+  section: "10"
+  level: MUST
+  binds: file
+  quote: "The encoded data MUST be a BER (DER preferred; see Appendix B) encoded ASN.1 PrivateKeyInfo structure"
+- id: integer-shortest
+  source: RFC 5280
+  section: "4.1"
+  level: text
+  binds: file
+  quote: "the data that is to be signed is encoded using the ASN.1 distinguished encoding rules (DER)"
+
+# ---- Algorithm labels and public keys
+- id: parameters-dsa
+  source: RFC 9881
+  section: "2"
+  level: MUST
+  binds: file
+  quote: "The contents of the parameters component for each algorithm MUST be absent."
+- id: parameters-kem
+  source: RFC 9935
+  section: "3"
+  level: MUST
+  binds: file
+  quote: "The parameters field of the AlgorithmIdentifier for the ML-KEM public key MUST be absent."
+- id: raw-public-key
+  source: RFC 9881
+  section: "4"
+  level: text
+  binds: file
+  quote: "When used in a SubjectPublicKeyInfo type, the subjectPublicKey BIT STRING contains this raw byte string encoding of the public key."
+- id: modulus-check
+  source: FIPS 203
+  section: "7.2"
+  level: MUST
+  binds: reader
+  quote: "ML-KEM.Encaps shall not be run with an encapsulation key that has not been checked as above."
+- id: text-public
+  source: RFC 7468
+  section: "13"
+  level: MUST
+  binds: file
+  quote: "The encoded data MUST be a BER (DER preferred; see Appendix B) encoded ASN.1 SubjectPublicKeyInfo structure"
+
+# ---- Certificates
+- id: no-hash-ml-dsa
+  source: RFC 9881
+  section: "8.3"
+  level: MUST
+  binds: file
+  quote: "MUST NOT be in X.509 certificates"
+- id: signature-label
+  source: RFC 9881
+  section: "3"
+  level: MUST
+  binds: file
+  quote: "The parameters of these signature algorithms MUST be absent, as explained in Section 2."
+- id: der-certificate
+  source: RFC 9881
+  section: "A"
+  level: text
+  binds: file
+  quote: "certificates use the Distinguished Encoding Rules"
+- id: text-certificate
+  source: RFC 7468
+  section: "5.1"
+  level: MUST
+  binds: file
+  quote: "The encoded data MUST be a BER (DER strongly preferred; see Appendix B) encoded ASN.1 Certificate structure"
+- id: same-label
+  source: RFC 5280
+  section: "4.1.1.2"
+  level: MUST
+  binds: file
+  quote: "This field MUST contain the same algorithm identifier as the signature field in the sequence tbsCertificate"
+- id: signature-valid
+  source: RFC 5280
+  section: "6.1.3"
+  level: text
+  binds: reader
+  quote: "The signature on the certificate can be verified using working_public_key_algorithm"
+- id: x509-version
+  source: RFC 5280
+  section: "4.1.2.1"
+  level: MUST
+  binds: file
+  quote: "When extensions are used, as expected in this profile, version MUST be 3"
+- id: usage-one-bit
+  source: RFC 5280
+  section: "4.2.1.3"
+  level: MUST
+  binds: file
+  quote: "at least one of the bits MUST be set to 1"
+- id: usage-dsa
+  source: RFC 9881
+  section: "5"
+  level: MUST
+  binds: file
+  quote: "the keyUsage extension MUST NOT have any of the following bits set"
+- id: usage-kem
+  source: RFC 9935
+  section: "5"
+  level: MUST
+  binds: file
+  quote: "MUST be the only key usage set"

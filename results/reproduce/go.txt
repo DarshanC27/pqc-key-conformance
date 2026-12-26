@@ -1,0 +1,51 @@
+go seed-of-another-key.private refused refused: x509: ML-DSA private keys with both seed and expanded key are not supported, use e.g. "openssl pkey -provparam ml-dsa.output_formats=seed-only" to conv
+go only-d-differs.private refused refused: x509: PKCS#8 wrapping contained private key with unknown algorithm: 2.16.840.1.101.3.4.4.1 
+go only-K-differs.private refused refused: x509: ML-DSA private keys with both seed and expanded key are not supported, use e.g. "openssl pkey -provparam ml-dsa.output_formats=seed-only" to conv
+go seed-as-plain-string.private refused refused: x509: semi-expanded ML-DSA private keys without seed are not supported 
+go seed-tag-explicit.private refused refused: x509: invalid ML-DSA private key: invalid ASN.1 tag a0 
+go bare-seed.private refused refused: x509: invalid ML-DSA private key: invalid ASN.1 tag 00 
+go bare-expanded.private refused refused: x509: PKCS#8 wrapping contained private key with unknown algorithm: 2.16.840.1.101.3.4.4.1 
+go parameters-null.private refused refused: x509: invalid ML-DSA private key parameters 
+go parameters-null.public refused refused: x509: ML-DSA key encoded with illegal parameters 
+go parameters-null.cert refused refused: x509: ML-DSA key encoded with illegal parameters 
+go parameters-string.private refused refused: x509: invalid ML-DSA private key parameters 
+go parameters-string.public refused refused: x509: ML-DSA key encoded with illegal parameters 
+go parameters-string.cert refused refused: x509: ML-DSA key encoded with illegal parameters 
+go label-of-another-size.private accepted accepted 
+go byte-after-the-end.private accepted accepted 
+go byte-after-the-end.public refused refused: x509: trailing data after ASN.1 of public-key 
+go byte-after-the-end.cert refused refused: x509: trailing data 
+go unknown-field-at-the-end.private accepted accepted 
+go long-length-outside.private refused refused: asn1: structure error: non-minimal length 
+go long-length-outside.public refused refused: asn1: structure error: superfluous leading zeros in length 
+go long-length-outside.cert refused refused: x509: malformed certificate 
+go long-length-private-key.private refused refused: asn1: structure error: non-minimal length 
+go long-length-inside.private refused refused: x509: invalid ML-DSA private key length: 35 
+go long-length-public-key.public refused refused: asn1: structure error: superfluous leading zeros in length 
+go long-length-public-key.cert refused refused: x509: malformed subjectPublicKey 
+go endless-outside.private refused refused: asn1: syntax error: indefinite length found (not DER) 
+go endless-outside.public refused refused: asn1: syntax error: indefinite length found (not DER) 
+go endless-outside.cert refused refused: x509: malformed certificate 
+go private-key-in-pieces.private refused refused: asn1: structure error: tags don't match (4 vs {class:0 tag:4 length:38 isCompound:true}) {optional:false explicit:false application:false private:false
+go one-unused-bit.public accepted accepted 
+go signature-with-unused-bit.cert refused refused: x509: cannot verify signature: algorithm unimplemented 
+go true-written-as-01.cert refused refused: x509: malformed extension critical field 
+go false-written-out.cert accepted accepted 
+go version-1-with-public-key.private accepted accepted 
+go version-2-without-public-key.private accepted accepted 
+go version-unknown.private accepted accepted 
+go public-field-of-another-key.private accepted accepted 
+go public-field-one-short.private accepted accepted 
+go t0-differs.private refused refused: x509: semi-expanded ML-DSA private keys without seed are not supported 
+go secret-differs.private refused refused: x509: PKCS#8 wrapping contained private key with unknown algorithm: 2.16.840.1.101.3.4.4.1 
+go public-half-of-another-key.private refused refused: x509: PKCS#8 wrapping contained private key with unknown algorithm: 2.16.840.1.101.3.4.4.1 
+go secret-value-too-large.private refused refused: x509: PKCS#8 wrapping contained private key with unknown algorithm: 2.16.840.1.101.3.4.4.1 
+go key-usage-of-other-family.cert accepted accepted 
+go key-usage-mixed.cert accepted accepted 
+go key-usage-empty.cert accepted accepted 
+go signature-labels-null.cert refused refused: x509: cannot verify signature: algorithm unimplemented 
+go outer-label-null.cert refused refused: x509: inner and outer signature algorithm identifiers don't match 
+go labels-differ.cert refused refused: x509: inner and outer signature algorithm identifiers don't match 
+go public-key-wrapped.public refused refused: mldsa: invalid public key length 
+go public-key-wrapped.cert refused refused: mldsa: invalid public key length 
+go version-1-with-extensions.cert accepted accepted 

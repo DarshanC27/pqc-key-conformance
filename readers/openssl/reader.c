@@ -30,10 +30,13 @@ struct answer { const char *verdict, *step; char alg[32], fp[65], error[600]; in
 static void library_error(struct answer *a)
 {
     unsigned long e;
+    const char *data = NULL;
+    int flags = 0;
     size_t n = 0;
-    while ((e = ERR_get_error()) != 0 && n < sizeof(a->error) - 200) {
+    while ((e = ERR_get_error_all(NULL, NULL, NULL, &data, &flags)) != 0 && n < sizeof(a->error) - 260) {
         const char *lib = ERR_lib_error_string(e), *why = ERR_reason_error_string(e);
-        n += snprintf(a->error + n, sizeof(a->error) - n, "%s%s: %s", n ? "; " : "", lib ? lib : "?", why ? why : "?");
+        int more = (flags & ERR_TXT_STRING) && data && *data;
+        n += snprintf(a->error + n, sizeof(a->error) - n, "%s%s: %s%s%.150s", n ? "; " : "", lib ? lib : "?", why ? why : "?", more ? ": " : "", more ? data : "");
     }
 }
 

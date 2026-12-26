@@ -1,0 +1,51 @@
+bouncycastle seed-of-another-key.private refused refused: inconsistent ml-dsa-44 private key 
+bouncycastle only-d-differs.private refused refused: inconsistent ML-KEM-512 private key 
+bouncycastle only-K-differs.private refused refused: inconsistent ml-dsa-44 private key 
+bouncycastle seed-as-plain-string.private accepted accepted 
+bouncycastle seed-tag-explicit.private accepted accepted 
+bouncycastle bare-seed.private accepted accepted 
+bouncycastle bare-expanded.private accepted accepted 
+bouncycastle parameters-null.private accepted accepted 
+bouncycastle parameters-null.public accepted accepted 
+bouncycastle parameters-null.cert accepted accepted 
+bouncycastle parameters-string.private accepted accepted 
+bouncycastle parameters-string.public accepted accepted 
+bouncycastle parameters-string.cert accepted accepted 
+bouncycastle label-of-another-size.private refused refused: 'encoding' has invalid length 
+bouncycastle byte-after-the-end.private refused refused: failed to construct sequence from byte[] 
+bouncycastle byte-after-the-end.public refused refused: failed to construct sequence from byte[] 
+bouncycastle byte-after-the-end.cert accepted accepted 
+bouncycastle unknown-field-at-the-end.private refused refused: unknown optional field in private key info 
+bouncycastle long-length-outside.private accepted accepted 
+bouncycastle long-length-outside.public accepted accepted 
+bouncycastle long-length-outside.cert accepted accepted 
+bouncycastle long-length-private-key.private accepted accepted 
+bouncycastle long-length-inside.private accepted accepted 
+bouncycastle long-length-public-key.public accepted accepted 
+bouncycastle long-length-public-key.cert accepted accepted 
+bouncycastle endless-outside.private accepted accepted 
+bouncycastle endless-outside.public accepted accepted 
+bouncycastle endless-outside.cert accepted accepted 
+bouncycastle private-key-in-pieces.private accepted accepted 
+bouncycastle one-unused-bit.public refused refused: attempt to get non-octet aligned data from BIT STRING 
+bouncycastle signature-with-unused-bit.cert accepted accepted 
+bouncycastle true-written-as-01.cert refused refused: certificate does not verify with supplied key 
+bouncycastle false-written-out.cert accepted accepted 
+bouncycastle version-1-with-public-key.private refused refused: 'publicKey' requires version v2(1) or later 
+bouncycastle version-2-without-public-key.private accepted accepted 
+bouncycastle version-unknown.private refused refused: invalid version for private key info 
+bouncycastle public-field-of-another-key.private refused refused: passed in public key does not match private values 
+bouncycastle public-field-one-short.private refused refused: 'encoding' has invalid length 
+bouncycastle t0-differs.private accepted accepted 
+bouncycastle secret-differs.private accepted accepted 
+bouncycastle public-half-of-another-key.private accepted accepted 
+bouncycastle secret-value-too-large.private accepted accepted 
+bouncycastle key-usage-of-other-family.cert accepted accepted 
+bouncycastle key-usage-mixed.cert accepted accepted 
+bouncycastle key-usage-empty.cert accepted accepted 
+bouncycastle signature-labels-null.cert accepted accepted 
+bouncycastle outer-label-null.cert refused refused: signature algorithm in TBS cert not same as outer cert 
+bouncycastle labels-differ.cert refused refused: signature algorithm in TBS cert not same as outer cert 
+bouncycastle public-key-wrapped.public accepted accepted 
+bouncycastle public-key-wrapped.cert accepted accepted 
+bouncycastle version-1-with-extensions.cert refused refused: parsing issue: version 1 certificate contains extra data 

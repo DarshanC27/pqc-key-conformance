@@ -1,0 +1,51 @@
+rustcrypto seed-of-another-key.private refused refused: PKCS#8 key malformed: key invalid 
+rustcrypto only-d-differs.private refused refused: PKCS#8 key malformed: key invalid 
+rustcrypto only-K-differs.private refused refused: PKCS#8 key malformed: key invalid 
+rustcrypto seed-as-plain-string.private refused refused: PKCS#8 key malformed: key invalid 
+rustcrypto seed-tag-explicit.private refused refused: PKCS#8 ASN.1 error: ASN.1 CONTEXT-SPECIFIC [0] (constructed) not canonically encoded as DER at DER byte 2 
+rustcrypto bare-seed.private refused refused: PKCS#8 ASN.1 error: unknown/unsupported ASN.1 DER tag: 0x00 at DER byte 1 
+rustcrypto bare-expanded.private refused refused: PKCS#8 key malformed: key invalid 
+rustcrypto parameters-null.private refused refused: PKCS#8 algorithm parameters malformed 
+rustcrypto parameters-null.public refused refused: SPKI cryptographic key data malformed 
+rustcrypto parameters-null.cert refused refused: SPKI cryptographic key data malformed 
+rustcrypto parameters-string.private refused refused: PKCS#8 algorithm parameters malformed 
+rustcrypto parameters-string.public refused refused: SPKI cryptographic key data malformed 
+rustcrypto parameters-string.cert refused refused: SPKI cryptographic key data malformed 
+rustcrypto label-of-another-size.private accepted accepted 
+rustcrypto byte-after-the-end.private refused refused: PKCS#8 ASN.1 error: trailing data at end of DER message: decoded 54 bytes, 1 bytes remaining at DER byte 54 
+rustcrypto byte-after-the-end.public refused refused: ASN.1 error: trailing data at end of DER message: decoded 1334 bytes, 1 bytes remaining at DER byte 1334 
+rustcrypto byte-after-the-end.cert refused refused: trailing data at end of DER message: decoded 3956 bytes, 1 bytes remaining at DER byte 3956 
+rustcrypto unknown-field-at-the-end.private refused refused: PKCS#8 ASN.1 error: ASN.1 CONTEXT-SPECIFIC [2] (primitive) not canonically encoded as DER at DER byte 56 
+rustcrypto long-length-outside.private refused refused: PKCS#8 ASN.1 error: incorrect length for SEQUENCE at DER byte 3 
+rustcrypto long-length-outside.public refused refused: ASN.1 error: incorrect length for SEQUENCE at DER byte 5 
+rustcrypto long-length-outside.cert refused refused: incorrect length for SEQUENCE at DER byte 5 
+rustcrypto long-length-private-key.private refused refused: PKCS#8 ASN.1 error: incorrect length for OCTET STRING at DER byte 21 
+rustcrypto long-length-inside.private refused refused: PKCS#8 ASN.1 error: incorrect length for CONTEXT-SPECIFIC [0] (primitive) at DER byte 3 
+rustcrypto long-length-public-key.public refused refused: ASN.1 error: incorrect length for BIT STRING at DER byte 22 
+rustcrypto long-length-public-key.cert refused refused: incorrect length for BIT STRING at DER byte 139 
+rustcrypto endless-outside.private refused refused: PKCS#8 ASN.1 error: indefinite length disallowed/malformed at DER byte 2 
+rustcrypto endless-outside.public refused refused: ASN.1 error: indefinite length disallowed/malformed at DER byte 2 
+rustcrypto endless-outside.cert refused refused: indefinite length disallowed/malformed at DER byte 2 
+rustcrypto private-key-in-pieces.private refused refused: PKCS#8 ASN.1 error: unknown/unsupported ASN.1 DER tag: 0x24 at DER byte 19 
+rustcrypto one-unused-bit.public refused refused: ASN.1 error: malformed ASN.1 DER value for BIT STRING 
+rustcrypto signature-with-unused-bit.cert accepted accepted 
+rustcrypto true-written-as-01.cert refused refused: ASN.1 BOOLEAN not canonically encoded as DER at DER byte 1464 
+rustcrypto false-written-out.cert refused refused: the signature does not verify 
+rustcrypto version-1-with-public-key.private refused refused: PKCS#8 ASN.1 error: malformed ASN.1 DER value for CONTEXT-SPECIFIC [1] (constructed) at DER byte 1373 
+rustcrypto version-2-without-public-key.private refused refused: PKCS#8 ASN.1 error: malformed ASN.1 DER value for CONTEXT-SPECIFIC [1] (constructed) at DER byte 54 
+rustcrypto version-unknown.private refused refused: PKCS#8 ASN.1 error: malformed ASN.1 DER value for INTEGER at DER byte 5 
+rustcrypto public-field-of-another-key.private accepted accepted 
+rustcrypto public-field-one-short.private accepted accepted 
+rustcrypto t0-differs.private refused refused: PKCS#8 key malformed: key invalid 
+rustcrypto secret-differs.private refused refused: PKCS#8 key malformed: key invalid 
+rustcrypto public-half-of-another-key.private refused refused: PKCS#8 key malformed: key invalid 
+rustcrypto secret-value-too-large.private refused refused: PKCS#8 key malformed: key invalid 
+rustcrypto key-usage-of-other-family.cert accepted accepted 
+rustcrypto key-usage-mixed.cert accepted accepted 
+rustcrypto key-usage-empty.cert accepted accepted 
+rustcrypto signature-labels-null.cert accepted accepted 
+rustcrypto outer-label-null.cert accepted accepted 
+rustcrypto labels-differ.cert accepted accepted 
+rustcrypto public-key-wrapped.public refused refused: SPKI cryptographic key data malformed 
+rustcrypto public-key-wrapped.cert refused refused: SPKI cryptographic key data malformed 
+rustcrypto version-1-with-extensions.cert refused refused: the signature does not verify 
