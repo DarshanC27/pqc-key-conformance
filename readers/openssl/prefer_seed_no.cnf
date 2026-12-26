@@ -1,0 +1,10 @@
+# OpenSSL settings for one column of the grid. See EVP_PKEY-ML-DSA(7) and EVP_PKEY-ML-KEM(7).
+openssl_conf = init
+[init]
+providers = provs
+[provs]
+default = def
+[def]
+activate = 1
+ml-dsa.prefer_seed = no
+ml-kem.prefer_seed = no

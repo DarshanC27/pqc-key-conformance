@@ -1,0 +1,5 @@
+# Reports about possible security problems stay on this computer until the maintainers have been told.
+private-reports/
+__pycache__/
+*.pyc
+results/work/
