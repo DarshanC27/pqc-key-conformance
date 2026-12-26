@@ -9,11 +9,11 @@ PRIVATE = Path("private-reports")
 
 def set_aside(name, base, names, answers):
     """What mustn't be published before the maintainers know: a reader that fell silent, or an error of a type that the library
-    doesn't announce. It goes to private-reports/, which Git ignores. The public results keep the verdict and a neutral message."""
+    doesn't announce. It goes to private-reports/, which Git ignores, and only if that folder is there. The public results keep the
+    verdict and a neutral message."""
     found = [{"reader": r, "base": base, "edits": list(names), "verdict": a["verdict"], "note": a.get("note", ""), "error": a["error"]}
              for r, a in answers.items() if a.get("note") or a["verdict"] == "no_answer"]
-    if found:
-        PRIVATE.mkdir(exist_ok=True)
+    if found and PRIVATE.is_dir():
         with (PRIVATE / name).open("a", encoding="utf-8", newline="\n") as f:
             f.writelines(json.dumps(x) + "\n" for x in found)
 

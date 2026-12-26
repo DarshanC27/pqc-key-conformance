@@ -123,7 +123,7 @@ public class Reader {
         } catch (Throwable e) {
             a.verdict = "reject";
             a.error = say(e) + (e.getCause() == null ? "" : " / " + say(e.getCause()));
-            // Exceptions that the interfaces declare are an ordinary "no". Anything else gets a note, and the tester keeps notes out of the public results.
+            // These three kinds of exception are an ordinary "no". Any other kind gets a note for the tester.
             if (!(e instanceof GeneralSecurityException || e instanceof IOException || e instanceof IllegalArgumentException)) a.note = e.toString();
         }
         return a;
